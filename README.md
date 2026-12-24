@@ -6,7 +6,7 @@ Unmodified [Amazon Corretto 21](https://github.com/corretto/corretto-21) archive
 - uses: NoMercy-CI-Mirrors/jdk@v21
 ```
 
-The action supports Linux x64, Linux arm64 and macOS arm64. It checks the SHA-256 before it installs.
+The action supports Linux x64, Linux arm64, macOS arm64 and Windows x64. It checks the SHA-256 before it installs.
 
 ## New version
 
