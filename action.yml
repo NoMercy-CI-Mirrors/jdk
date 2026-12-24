@@ -1,0 +1,20 @@
+name: JDK from the NoMercy mirror
+description: Installs JDK 21 from this repository's own release, after a checksum check.
+
+runs:
+  using: composite
+  steps:
+    - name: Download the JDK
+      id: download
+      shell: bash
+      env:
+        PLATFORM: ${{ runner.os }}-${{ runner.arch }}
+        FOLDER: ${{ runner.temp }}
+      run: bash "$GITHUB_ACTION_PATH/download.sh" "$PLATFORM" "$FOLDER"
+
+    - name: Install the JDK
+      uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
+      with:
+        distribution: jdkfile
+        jdkFile: ${{ steps.download.outputs.file }}
+        java-version: ${{ steps.download.outputs.version }}
